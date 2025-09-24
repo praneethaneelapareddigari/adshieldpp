@@ -1,0 +1,15 @@
+{
+  "event_id": "evt-12345",
+  "timestamp": "2025-09-24T07:15:00Z",
+  "ip": "10.0.0.15",
+  "user_agent": "Mozilla/5.0",
+  "publisher_id": "pub-42",
+  "campaign_id": "cmp-99",
+  "features": {
+    "click_rate": 0.98,
+    "view_to_click": 1.1,
+    "ua_entropy": 0.07,
+    "publisher_ctr": 0.85,
+    "geo_distance": 0.08
+  }
+}

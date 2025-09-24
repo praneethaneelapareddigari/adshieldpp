@@ -1,0 +1,66 @@
+{
+  "family": "adshieldpp-task",
+  "networkMode": "awsvpc",
+  "requiresCompatibilities": [
+    "FARGATE"
+  ],
+  "cpu": "512",
+  "memory": "1024",
+  "executionRoleArn": "arn:aws:iam::<account>:role/ecsTaskExecutionRole",
+  "taskRoleArn": "arn:aws:iam::<account>:role/ecsTaskRole",
+  "containerDefinitions": [
+    {
+      "name": "adshieldpp",
+      "image": "<aws_account_id>.dkr.ecr.<region>.amazonaws.com/adshieldpp:latest",
+      "portMappings": [
+        {
+          "containerPort": 8080,
+          "protocol": "tcp"
+        }
+      ],
+      "environment": [
+        {
+          "name": "DATABASE_URL",
+          "value": "postgresql+psycopg2://adshield:adshield@postgres:5432/adshield"
+        },
+        {
+          "name": "REDIS_URL",
+          "value": "redis://redis:6379/0"
+        },
+        {
+          "name": "KAFKA_BROKERS",
+          "value": "broker:9092"
+        },
+        {
+          "name": "KAFKA_INPUT_TOPIC",
+          "value": "ad_events"
+        },
+        {
+          "name": "KAFKA_OUTPUT_TOPIC",
+          "value": "ad_decisions"
+        },
+        {
+          "name": "KAFKA_GROUP_ID",
+          "value": "adshield-consumer"
+        },
+        {
+          "name": "MODEL_PATH",
+          "value": "/app/model/artifacts/isoforest.pkl"
+        },
+        {
+          "name": "MODEL_THRESHOLD",
+          "value": "0.65"
+        }
+      ],
+      "essential": true,
+      "logConfiguration": {
+        "logDriver": "awslogs",
+        "options": {
+          "awslogs-group": "/ecs/adshieldpp",
+          "awslogs-region": "<region>",
+          "awslogs-stream-prefix": "ecs"
+        }
+      }
+    }
+  ]
+}
